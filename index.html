@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #eceff1;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    /* Titles */
+    .main-title { text-align: center; margin-bottom: 30px; }
+    .main-title h1 { color: #2c3e50; margin: 0; font-size: 26px; }
+    .main-title p { color: #7f8c8d; margin-top: 5px; }
+
+    /* Layouts */
+    .wrapper, .cat-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    /* Cards Style */
+    .s-card, .cat-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px 15px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      position: relative;
+      border: 1px solid #eee;
+    }
+
+    /* Slaughter Card States */
+    .is-locked { opacity: 0.6; filter: grayscale(1); cursor: not-allowed; }
+    .is-active { opacity: 1; filter: none; cursor: pointer; border-bottom: 4px solid #27ae60; }
+    .is-active:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+    /* Category Card States */
+    .cat-card { cursor: pointer; border-bottom: 4px solid transparent; }
+    .cat-card:hover { border-bottom-color: #e67e22; background: #fffdfb; transform: scale(1.03); }
+
+    /* Icons & Text */
+    .icon-area { font-size: 40px; margin-bottom: 15px; color: #34495e; }
+    .is-active .icon-area { color: #e67e22; }
+    .status-text { font-size: 11px; font-weight: bold; text-transform: uppercase; color: #95a5a6; }
+    .is-active .status-text { color: #27ae60; }
+    .lock-status { position: absolute; top: 15px; right: 15px; font-size: 14px; }
+
+    /* Pages Visibility */
+    #categories-page { display: none; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Back Button */
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 8px 15px;
+      background: #34495e;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+    .back-btn:hover { background: #2c3e50; }
+
+    /* Toast Notifications */
+    .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
+    .toast {
+      background: #333; color: #fff; padding: 12px 20px; border-radius: 8px;
+      margin-top: 10px; display: flex; align-items: center; gap: 10px;
+      transform: translateX(150%); transition: transform 0.3s ease;
+    }
+    .toast.show { transform: translateX(0); }
+    .toast-success { border-left: 5px solid #27ae60; }
+    .toast-error { border-left: 5px solid #e74c3c; }
+  </style>
+</head>
+<body>
+
+  <div id="main-dashboard">
+    <div class="main-title">
+      <h1>Meat Department System</h1>
+      <p>Please select your slaughter house</p>
+    </div>
+
+    <div class="wrapper">
+      <div id="card_HO" class="s-card is-locked" onclick="openGate('Head Office Slaughter')">
+        <div class="lock-status"><i class="fas fa-lock"></i></div>
+        <div class="icon-area"><i class="fas fa-building"></i></div>
+        <h3>Head Office</h3>
+        <div class="status-text">No Access</div>
+      </div>
+
+      <div id="card_HW" class="s-card is-locked" onclick="openGate('Highway Slaughter')">
+        <div class="lock-status"><i class="fas fa-lock"></i></div>
+        <div class="icon-area"><i class="fas fa-road"></i></div>
+        <h3>Highway</h3>
+        <div class="status-text">No Access</div>
+      </div>
+
+      <div id="card_NM" class="s-card is-locked" onclick="openGate('Numaish Slaughter')">
+        <div class="lock-status"><i class="fas fa-lock"></i></div>
+        <div class="icon-area"><i class="fas fa-mosque"></i></div>
+        <h3>Numaish</h3>
+        <div class="status-text">No Access</div>
+      </div>
+
+      <div id="card_KR" class="s-card is-locked" onclick="openGate('Korangi Slaughter')">
+        <div class="lock-status"><i class="fas fa-lock"></i></div>
+        <div class="icon-area"><i class="fas fa-industry"></i></div>
+        <h3>Korangi</h3>
+        <div class="status-text">No Access</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="categories-page">
+    <div class="back-btn" onclick="goBack()">
+      <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </div>
+    <div class="main-title">
+      <h1 id="selected-title">Slaughter House</h1>
+      <p>Select Issuance Type</p>
+    </div>
+
+    <div class="cat-grid">
+      <div class="cat-card" onclick="openForm('Donor Meat')">
+        <div class="icon-area"><i class="fas fa-hand-holding-heart" style="color:#e74c3c"></i></div>
+        <span>Donor Meat</span>
+      </div>
+      <div class="cat-card" onclick="openForm('Staff Meat')">
+        <div class="icon-area"><i class="fas fa-user-tie" style="color:#3498db"></i></div>
+        <span>Staff Meat</span>
+      </div>
+      <div class="cat-card" onclick="openForm('Sale Meat')">
+        <div class="icon-area"><i class="fas fa-tags" style="color:#27ae60"></i></div>
+        <span>Sale Meat</span>
+      </div>
+      <div class="cat-card" onclick="openForm('Madarsa Meat')">
+        <div class="icon-area"><i class="fas fa-school" style="color:#8e44ad"></i></div>
+        <span>Madarsa Meat</span>
+      </div>
+      <div class="cat-card" onclick="openForm('Kitchen Meat')">
+        <div class="icon-area"><i class="fas fa-bowl-food" style="color:#f39c12"></i></div>
+        <span>Kitchen Meat</span>
+      </div>
+      <div class="cat-card" onclick="openForm('Material Transfer')">
+        <div class="icon-area"><i class="fas fa-exchange-alt" style="color:#7f8c8d"></i></div>
+        <span>Material Transfer</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script>
+    const slaughterMap = {
+      'Head Office Slaughter': 'card_HO',
+      'Highway Slaughter': 'card_HW',
+      'Numaish Slaughter': 'card_NM',
+      'Korangi Slaughter': 'card_KR'
+    };
+
+    // Permission Logic
+    function setPermissions(allowedList) {
+      const isAdmin = allowedList.includes('ADMIN');
+      for (let key in slaughterMap) {
+        let cardId = slaughterMap[key];
+        let cardDiv = document.getElementById(cardId);
+        if (isAdmin || allowedList.includes(key)) {
+          cardDiv.classList.remove('is-locked');
+          cardDiv.classList.add('is-active');
+          cardDiv.querySelector('.status-text').innerText = "Authorized";
+          cardDiv.querySelector('.lock-status').innerHTML = '<i class="fas fa-lock-open" style="color:#27ae60"></i>';
+        }
+      }
+    }
+
+    function showToast(msg, type) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.innerHTML = `<i class="fas ${type==='success'?'fa-check-circle':'fa-times-circle'}"></i> ${msg}`;
+      container.appendChild(toast);
+      setTimeout(() => toast.classList.add('show'), 100);
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+      }, 3000);
+    }
+
+    function openGate(name) {
+      const el = document.getElementById(slaughterMap[name]);
+      if(el.classList.contains('is-active')) {
+        showToast(name + " Access Granted", "success");
+        setTimeout(() => {
+          document.getElementById('main-dashboard').style.display = 'none';
+          document.getElementById('categories-page').style.display = 'block';
+          document.getElementById('selected-title').innerText = name;
+        }, 500);
+      } else {
+        showToast("Access Denied for " + name, "error");
+      }
+    }
+
+    function goBack() {
+      document.getElementById('categories-page').style.display = 'none';
+      document.getElementById('main-dashboard').style.display = 'block';
+    }
+
+    function openForm(cat) {
+      showToast("Opening " + cat + " Form", "success");
+    }
+
+    // Default Call: Hum ne 'ADMIN' rakha hai taake sab khul jayein
+    window.onload = () => {
+      setPermissions(['ADMIN']);
+    };
+  </script>
+</body>
+</html>
