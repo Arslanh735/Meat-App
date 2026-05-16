@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <base target="_top">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,13 +14,26 @@
       color: #333;
     }
 
-    /* Titles */
-    .main-title { text-align: center; margin-bottom: 30px; }
-    .main-title h1 { color: #2c3e50; margin: 0; font-size: 26px; }
-    .main-title p { color: #7f8c8d; margin-top: 5px; }
 
-    /* Layouts */
-    .wrapper, .cat-grid {
+    .main-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .main-title h1 {
+      color: #2c3e50;
+      margin: 0;
+      font-size: 26px;
+    }
+
+    .main-title p {
+      color: #7f8c8d;
+      margin-top: 5px;
+    }
+
+
+    .wrapper,
+    .cat-grid {
       max-width: 1000px;
       margin: 0 auto;
       display: grid;
@@ -27,39 +41,95 @@
       gap: 20px;
     }
 
-    /* Cards Style */
-    .s-card, .cat-card {
+
+    .s-card,
+    .cat-card {
       background: #fff;
       border-radius: 15px;
       padding: 25px 15px;
       text-align: center;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
       transition: all 0.3s ease;
       position: relative;
       border: 1px solid #eee;
     }
 
-    /* Slaughter Card States */
-    .is-locked { opacity: 0.6; filter: grayscale(1); cursor: not-allowed; }
-    .is-active { opacity: 1; filter: none; cursor: pointer; border-bottom: 4px solid #27ae60; }
-    .is-active:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+    .is-locked {
+      opacity: 0.6;
+      filter: grayscale(1);
+      cursor: not-allowed;
+    }
 
-    /* Category Card States */
-    .cat-card { cursor: pointer; border-bottom: 4px solid transparent; }
-    .cat-card:hover { border-bottom-color: #e67e22; background: #fffdfb; transform: scale(1.03); }
+    .is-active {
+      opacity: 1;
+      filter: none;
+      cursor: pointer;
+      border-bottom: 4px solid #27ae60;
+    }
 
-    /* Icons & Text */
-    .icon-area { font-size: 40px; margin-bottom: 15px; color: #34495e; }
-    .is-active .icon-area { color: #e67e22; }
-    .status-text { font-size: 11px; font-weight: bold; text-transform: uppercase; color: #95a5a6; }
-    .is-active .status-text { color: #27ae60; }
-    .lock-status { position: absolute; top: 15px; right: 15px; font-size: 14px; }
+    .is-active:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
 
-    /* Pages Visibility */
-    #categories-page { display: none; animation: fadeIn 0.4s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Back Button */
+    .cat-card {
+      cursor: pointer;
+      border-bottom: 4px solid transparent;
+    }
+
+    .cat-card:hover {
+      border-bottom-color: #e67e22;
+      background: #fffdfb;
+      transform: scale(1.03);
+    }
+
+    .icon-area {
+      font-size: 40px;
+      margin-bottom: 15px;
+      color: #34495e;
+    }
+
+    .is-active .icon-area {
+      color: #e67e22;
+    }
+
+    .status-text {
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #95a5a6;
+    }
+
+    .is-active .status-text {
+      color: #27ae60;
+    }
+
+    .lock-status {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 14px;
+    }
+
+
+    #categories-page {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .back-btn {
       display: inline-block;
       margin-bottom: 20px;
@@ -71,20 +141,45 @@
       font-size: 14px;
       transition: 0.2s;
     }
-    .back-btn:hover { background: #2c3e50; }
 
-    /* Toast Notifications */
-    .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
-    .toast {
-      background: #333; color: #fff; padding: 12px 20px; border-radius: 8px;
-      margin-top: 10px; display: flex; align-items: center; gap: 10px;
-      transform: translateX(150%); transition: transform 0.3s ease;
+    .back-btn:hover {
+      background: #2c3e50;
     }
-    .toast.show { transform: translateX(0); }
-    .toast-success { border-left: 5px solid #27ae60; }
-    .toast-error { border-left: 5px solid #e74c3c; }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .toast {
+      background: #333;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateX(150%);
+      transition: transform 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateX(0);
+    }
+
+    .toast-success {
+      border-left: 5px solid #27ae60;
+    }
+
+    .toast-error {
+      border-left: 5px solid #e74c3c;
+    }
   </style>
 </head>
+
 <body>
 
   <div id="main-dashboard">
@@ -94,6 +189,13 @@
     </div>
 
     <div class="wrapper">
+      <div id="card_ALL" class="s-card is-locked" onclick="openGate('All Slaughter')">
+        <div class="lock-status"><i class="fas fa-lock"></i></div>
+        <div class="icon-area"><i class="fas fa-utensils"></i></div>
+        <h3>All Slaughter</h3>
+        <div class="status-text">No Access</div>
+      </div>
+
       <div id="card_HO" class="s-card is-locked" onclick="openGate('Head Office Slaughter')">
         <div class="lock-status"><i class="fas fa-lock"></i></div>
         <div class="icon-area"><i class="fas fa-building"></i></div>
@@ -144,14 +246,14 @@
       </div>
       <div class="cat-card" onclick="openForm('Sale Meat')">
         <div class="icon-area"><i class="fas fa-tags" style="color:#27ae60"></i></div>
-        <span>Sale Meat</span>
+        <span>Sail Meat</span>
       </div>
       <div class="cat-card" onclick="openForm('Madarsa Meat')">
         <div class="icon-area"><i class="fas fa-school" style="color:#8e44ad"></i></div>
         <span>Madarsa Meat</span>
       </div>
       <div class="cat-card" onclick="openForm('Kitchen Meat')">
-        <div class="icon-area"><i class="fas fa-bowl-food" style="color:#f39c12"></i></div>
+        <div class="icon-area"><i class="fas fa-utensils" style="color:#f39c12"></i></div>
         <span>Kitchen Meat</span>
       </div>
       <div class="cat-card" onclick="openForm('Material Transfer')">
@@ -165,6 +267,7 @@
 
   <script>
     const slaughterMap = {
+      'All Slaughter': 'card_ALL',
       'Head Office Slaughter': 'card_HO',
       'Highway Slaughter': 'card_HW',
       'Numaish Slaughter': 'card_NM',
@@ -190,7 +293,7 @@
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
       toast.className = `toast toast-${type}`;
-      toast.innerHTML = `<i class="fas ${type==='success'?'fa-check-circle':'fa-times-circle'}"></i> ${msg}`;
+      toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-times-circle'}"></i> ${msg}`;
       container.appendChild(toast);
       setTimeout(() => toast.classList.add('show'), 100);
       setTimeout(() => {
@@ -201,7 +304,7 @@
 
     function openGate(name) {
       const el = document.getElementById(slaughterMap[name]);
-      if(el.classList.contains('is-active')) {
+      if (el.classList.contains('is-active')) {
         showToast(name + " Access Granted", "success");
         setTimeout(() => {
           document.getElementById('main-dashboard').style.display = 'none';
@@ -222,10 +325,10 @@
       showToast("Opening " + cat + " Form", "success");
     }
 
-    // Default Call: Hum ne 'ADMIN' rakha hai taake sab khul jayein
     window.onload = () => {
       setPermissions(['ADMIN']);
     };
   </script>
 </body>
+
 </html>
