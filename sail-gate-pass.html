@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sail Gate Pass</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="form-container">
+        <h1>Sail Gate Pass</h1>
+        
+        <form>
+            <div class="form-group">
+                <label for="sail-name">Sail Name</label>
+                <input type="text" id="sail-name" name="sail-name">
+            </div>
+
+            <div class="form-group">
+                <label for="co-name">C/O Name:</label>
+                <select id="co-name" name="co-name">
+                    <option value="" disabled selected>Select C/O Name</option>
+                    <option value="co-1">Care Of 1</option>
+                    <option value="co-2">Care Of 2</option>
+                    <option value="co-3">Care Of 3</option>
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="form-group half-width">
+                    <label for="products">Products</label>
+                    <select id="products" name="products">
+                        <option value="" disabled selected>Select Product</option>
+                        <option value="product-1">Product 1</option>
+                        <option value="product-2">Product 2</option>
+                        <option value="product-3">Product 3</option>
+                    </select>
+                </div>
+                <div class="form-group half-width">
+                    <label for="product-quantity">Products Quantity</label>
+                    <input type="number" id="product-quantity" name="product-quantity">
+                </div>
+            </div>
+
+            <div class="button-container">
+                <button type="button" class="btn btn-add">Add Product</button>
+                <button type="submit" class="btn btn-generate">Generate Gate pass</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
